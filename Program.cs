@@ -1,4 +1,3 @@
-using GymSystem.CustomMiddleware;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymSystem
@@ -34,16 +33,15 @@ namespace GymSystem
                 .WithStaticAssets();
             // Add the custom middleware to the pipeline
             //app.UseMiddleware<CustomMiddleware.RequestTimingMiddleware>();
-            _ = app.UseRequestCulture();
             // routing 
-            app.MapControllerRoute(
-                name: "hamada",
-                pattern: "hamada/{id?}",
-                defaults: new
-                {
-                    controller = "Product",
-                    action = "GetProductById"
-                });
+            //app.MapControllerRoute(
+            //    name: "hamada",
+            //    pattern: "hamada/{id?}",
+            //    defaults: new
+            //    {
+            //        controller = "Product",
+            //        action = "GetProductById"
+            //    });
 
             app.Run();
         }

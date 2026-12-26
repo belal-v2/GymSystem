@@ -3,8 +3,16 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GymSystem.Controllers
 {
+    [Route("Product")]
     public class ProductController : Controller
     {
+        // default is by route 
+        // [FromQuery] to get the value from query string that is more than one parameter like /Product/Search?id=1&name=abc
+        public IActionResult Search(ProductFilter filter)
+        {
+            return View();
+        }
+
         public IActionResult Index()
         {
             return View();
@@ -21,11 +29,11 @@ namespace GymSystem.Controllers
         }
         public IActionResult GetProductById(int id)
         {
-            if(id < 0)
+            if (id < 0)
             {
                 return BadRequest("Invalid product ID.");
             }
-            else if(id == 0)
+            else if (id == 0)
             {
                 return RedirectToAction(nameof(Index));
             }
@@ -42,6 +50,11 @@ namespace GymSystem.Controllers
         {
             return Redirect("https://www.google.com");
         }
+        [HttpGet("ProductCode/{code:int}")]
+        public IActionResult GetProductByCode(int code)
+        {
 
+            return Json(data: new Product() { Id = code, Name = "Laptop" });
+        }
     }
 }

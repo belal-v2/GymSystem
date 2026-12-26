@@ -19,7 +19,7 @@ namespace GymSystem.CustomMiddleware
     }
     public static class RequestTimingMiddlewareBuiltIn
     {
-        public static async Task<IApplicationBuilder> UseRequestCulture(this IApplicationBuilder builder)
+        public static IApplicationBuilder UseRequestTiming(this IApplicationBuilder builder)
         {
             return builder.UseMiddleware<RequestTimingMiddleware>();
         }
