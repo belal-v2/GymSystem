@@ -37,13 +37,13 @@ namespace GymSystem
             _ = app.UseRequestCulture();
             // routing 
             app.MapControllerRoute(
-                name: "hola",
-                pattern: "hola/{id?}",
+                name: "hamada",
+                pattern: "hamada/{id?}",
                 defaults: new
                 {
                     controller = "Product",
                     action = "GetProductById"
-            });
+                });
 
             app.Run();
         }
